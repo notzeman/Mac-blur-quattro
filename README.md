@@ -32,7 +32,7 @@ omarchy theme set Mac-blur-quattro
 - LookElsewhere in the center: 25-minute focus intervals, 20-second breaks,
   and a 3-minute long break every fourth break.
 - Bibata Original Classic pointer at size 18.
-- Night light starts at 5500K.
+- Night light is enabled at boot at its remembered temperature (4500K by default).
 - Wolfykq-inspired Hyprlock layout with a 12-hour clock, no seconds, and blurred wallpaper.
 - Theme-aware GTK3/GTK4 glass dialogs, menus, and popovers with readable controls.
 
