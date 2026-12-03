@@ -1,8 +1,16 @@
 {
   "bar": {
-    "centerAnchor": "omarchy.clock",
+    "background": "opaque",
     "layout": {
       "center": [
+        {
+          "format": "dddd h:mm AP",
+          "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "omarchy.clock",
+          "verticalFormat": "hh\n—\nmm"
+        }
+      ],
+      "centerBegin": [
         {
           "breakSeconds": 20,
           "breakSubtitle": "Let your eyes settle on something distant. Breathe. The screen will still be here.",
@@ -21,25 +29,44 @@
           "id": "omarchy.indicators"
         },
         {
-          "id": "omarchy.keyboard-layout"
-        },
-        {
           "id": "omarchy.weather"
-        },
+        }
+      ],
+      "centerEnd": [
         {
-          "format": "dddd h:mm AP",
-          "formatAlt": "d MMMM 'W'ww yyyy",
-          "id": "omarchy.clock",
-          "verticalFormat": "hh\n—\nmm"
-        },
-        {
-          "id": "vm.netspeed"
+          "fontSize": 8,
+          "id": "davedes.netspeed"
         },
         {
           "id": "omarchy.system-update"
         },
         {
           "id": "io.github.imargorsi.quran-verse"
+        },
+        {
+          "cities": [
+            {
+              "name": "Kolkata",
+              "zone": "Asia/Kolkata"
+            },
+            {
+              "name": "Tokyo",
+              "zone": "Asia/Tokyo"
+            },
+            {
+              "name": "Los Angeles",
+              "zone": "America/Los_Angeles"
+            },
+            {
+              "name": "New York",
+              "zone": "America/New_York"
+            },
+            {
+              "name": "London",
+              "zone": "Europe/London"
+            }
+          ],
+          "id": "omarchy.elsewhen"
         }
       ],
       "left": [
@@ -57,17 +84,17 @@
           "showTrayIcons": true
         },
         {
+          "id": "omarchy.keyboard-layout"
+        },
+        {
           "id": "io.github.chillboy0101.omarchy-hotspot"
         },
         {
           "id": "jltrench.textify"
         },
         {
-          "id": "banan.bananet"
-        },
-        {
           "id": "io.github.marioxabel.hyprsunset",
-          "nightTemperature": 5500
+          "nightTemperature": 4500
         },
         {
           "id": "io.github.saikomantisu.playerwidget"
@@ -91,15 +118,12 @@
           "id": "omarchy.audio"
         },
         {
-          "id": "omarchy.battery"
-        },
-        {
           "id": "io.github.amikeal.battery-plus"
         }
-      ]
+      ],
+      "tray": []
     },
-    "position": "top",
-    "transparent": false
+    "position": "top"
   },
   "cloneSourceRestores": [
     "zaman.lock"

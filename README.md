@@ -16,8 +16,25 @@ omarchy theme install https://github.com/notzeman/Mac-blur-quattro
 ## Activate
 
 ```bash
-omarchy theme set Mac-blur-quattro
+omarchy theme set mac-blur-quattro
 ```
+
+## Snapshot and restore
+
+`snapshot.sh` saves the live desktop configuration into `config-snapshot/`.
+`restore.sh` switches back to this theme and reapplies that saved setup.
+
+```bash
+./snapshot.sh            # save the current settings into config-snapshot/
+./snapshot.sh --commit   # save and commit the snapshot
+./restore.sh             # apply this theme and the saved snapshot
+./restore.sh --dry-run   # preview the changes
+```
+
+`restore.sh` backs up anything it replaces under
+`~/.config/omarchy/backups/theme-restore-<timestamp>/` first. Add
+`--restart-terminal` to reload open terminals, or `--no-restart` to leave
+Hyprland and the shell untouched.
 
 ## Appearance
 
@@ -41,48 +58,44 @@ colors refer to palette roles, so edits to `colors.toml` remain dynamic.
 
 ## Saved configuration
 
-`config-snapshot/` contains the current working user configuration, including
-the latest menu and clipboard blur fixes:
+`config-snapshot/` contains the current working user configuration, captured
+with `./snapshot.sh`, including the latest menu and clipboard blur fixes:
 
 - `ghostty/`: terminal configuration, appearance override, and white trail shader.
 - `hypr/`: personal Hyprland configuration, blur rules, bindings, and autostart.
 - `hypr/hyprlock.conf` and `hypr/hyprlock/`: modular lock layout and theme-aware helper scripts.
 - `omarchy/shell.json`: native-bar layout and plugin settings.
+- `omarchy/current-background.txt`: the wallpaper selected when the snapshot was taken.
 - `omarchy/plugins/zaman.lock/`: Hyprlock adapter for Omarchy's manual, idle, and suspend lock IPC.
 - `omarchy/themed/shell.toml.tpl`: global shell appearance template.
-- `omarchy/hooks/theme-set.d/99-bibata-pointer.sh`: mouse-pointer preference.
+- `omarchy/hooks/theme-set.d/`: app retint hooks, including GTK glass and the Bibata pointer.
 - `gtk-3.0/` and `gtk-4.0/`: mouse-pointer settings and GTK glass stylesheet imports.
-- `omarchy/gtk/` and `omarchy/hooks/theme-set.d/10-gtk.sh`: glass styles and palette generation.
+- `omarchy/gtk/`: glass styles, and the GTK palette generation hook lives in `theme-set.d/`.
 - `omarchy/plugins/zaman.monitor/`: local Display-panel clone; 0% brightness blanks the screen.
 - `xdg-terminals.list`: Ghostty as the default terminal.
 
 Selecting the theme applies its palette, wallpapers, and shell appearance.
 The saved Hyprland and Ghostty files provide the rest of the setup.
 
-### Apply the saved appearance configuration
+### Apply the saved configuration
 
-Copy `config-snapshot/ghostty/` to `~/.config/ghostty/` for font size 10,
-55% transparency, and the white cursor-trail shader. Paths use `~/` so they
-work with any username.
+Run `./restore.sh` from the repository root. It backs up the files it replaces,
+copies the snapshot back into `~/.config/`, applies this theme and the saved
+wallpaper, reapplies the Battery+ patch when needed, then reloads Hyprland and
+restarts the Omarchy shell. Add `--restart-terminal` to reload open terminals
+too, or `--dry-run` to preview the changes.
 
-Copy or merge `config-snapshot/hypr/looknfeel.lua` into your personal
-`~/.config/hypr/looknfeel.lua` to enable the included terminal, bar, flyout,
-menu, clipboard, and emoji blur rules. Omarchy's main Hyprland config must
-load this module with `require("hypr.looknfeel")`.
+The files map directly:
 
-`config-snapshot/omarchy/shell.json` contains the bar layout and plugin settings.
-The remaining snapshot files provide the pointer settings, night-light
-autostart, keyboard shortcuts, and original monitor/input preferences.
+- `config-snapshot/ghostty/` → `~/.config/ghostty/`
+- `config-snapshot/hypr/` → `~/.config/hypr/`
+- `config-snapshot/gtk-3.0/` and `gtk-4.0/` → `~/.config/`
+- `config-snapshot/omarchy/` → `~/.config/omarchy/`
+- `config-snapshot/xdg-terminals.list` → `~/.config/xdg-terminals.list`
 
-Apply changes with:
-
-```bash
-omarchy default terminal ghostty
-hyprctl reload
-hyprctl configerrors
-omarchy restart terminal
-omarchy restart shell
-```
+`~/.config/hypr/hyprland.lua` must load the personal modules with
+`require("hypr.looknfeel")` and the other `require("hypr.*")` lines; the
+snapshot already does.
 
 Ghostty, hyprsunset, hyprlock, the Bibata Original Classic cursor theme, and the third-party
 plugins referenced in `shell.json` need to be installed separately. Plugin
@@ -192,8 +205,12 @@ omarchy restart shell
 
 The battery-plus patch fixes the charging indicator: corrected charging
 glyphs, a plug icon with `PLUGGED IN · NOT CHARGING` for an AC-connected idle
-battery, and accurate tooltip and panel status labels. Apply it from the
-repository root, or from wherever the snapshot was cloned.
+battery, and accurate tooltip and panel status labels. It also updates the bar
+widget to Omarchy 4.5's `text`/`labelText` API, which fixes the tiny icon and
+percentage. Apply it from the repository root, or from wherever the snapshot
+was cloned.
+
+After changing the plugin locally, regenerate the patch with `./snapshot.sh`.
 
 ## Wallpapers
 

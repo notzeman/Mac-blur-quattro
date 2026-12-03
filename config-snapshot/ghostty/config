@@ -12,6 +12,10 @@ font-size = 8
 # A light dull tint so the surface reads as glass without hiding the blur.
 background-opacity = 0.30
 background-opacity-cells = true
+# GTK 4.24+ hands blur to the client via ext-background-effect-v1. Ghostty
+# only asks the compositor to blur when this is on; Hyprland then applies
+# decoration:blur from ~/.config/hypr/looknfeel.lua.
+background-blur = true
 window-theme = ghostty
 window-padding-x = 14
 window-padding-y = 14

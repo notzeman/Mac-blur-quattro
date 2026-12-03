@@ -30,7 +30,8 @@
 -- Essential application bindings.
 if o.preinstalled_bindings_enabled() then
   -- Bindings for preinstalled Omarchy applications, TUIs, and web apps.
-  o.bind("SUPER + SHIFT + A", "VSCodium", { launch = "codium" })
+  -- Replace Omarchy's default SUPER+SHIFT+A (ChatGPT) with VSCodium.
+  o.rebind("SUPER + SHIFT + A", "VSCodium", { launch = "codium" })
   o.bind("SUPER + SHIFT + L", "Librewolf", { launch = "librewolf" })
 end
 
